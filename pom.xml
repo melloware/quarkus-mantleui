@@ -10,7 +10,7 @@
 	<url>https://github.com/melloware/quarkus-monorepo</url>
 	<properties>
 		<quarkus.platform.version>3.40.1.1</quarkus.platform.version>
-		<quarkus.logmanager.version>3.4.2</quarkus.logmanager.version>
+		<quarkus.logmanager.version>4.0.0</quarkus.logmanager.version>
 		<quarkus.ngrok.version>1.9.1</quarkus.ngrok.version>
 		<quarkus.postgresql.version>0.8.0</quarkus.postgresql.version>
 		<quarkus.http-problem.version>3.38.1</quarkus.http-problem.version>
