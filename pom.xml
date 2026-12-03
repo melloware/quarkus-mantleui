@@ -9,16 +9,17 @@
 	<description>Quarkus monorepo demonstrating Panache REST server with Mantle UI client</description>
 	<url>https://github.com/melloware/quarkus-monorepo</url>
 	<properties>
-		<quarkus.platform.version>3.40.1.1</quarkus.platform.version>
-		<quarkus.logmanager.version>3.4.2</quarkus.logmanager.version>
-		<quarkus.ngrok.version>1.9.1</quarkus.ngrok.version>
-		<quarkus.postgresql.version>0.8.0</quarkus.postgresql.version>
+		<quarkus.platform.version>4.0.1</quarkus.platform.version>
+		<quarkus.logmanager.version>4.0.0</quarkus.logmanager.version>
+		<quarkus.ngrok.version>4.0.0</quarkus.ngrok.version>
+		<quarkus.postgresql.version>1.0.0</quarkus.postgresql.version>
+		<embedded-postgres-binaries.version>19.0.0</embedded-postgres-binaries.version>
 		<quarkus.http-problem.version>3.38.1</quarkus.http-problem.version>
-		<quarkus.quinoa.version>2.9.3</quarkus.quinoa.version>
+		<quarkus.quinoa.version>4.0.1</quarkus.quinoa.version>
 		<lombok.version>1.18.48</lombok.version>
 		<!-- Plugins-->
-		<surefire-plugin.version>3.6.1</surefire-plugin.version>
-		<maven.compiler.release>17</maven.compiler.release>
+		<surefire-plugin.version>3.5.6</surefire-plugin.version>
+		<maven.compiler.release>21</maven.compiler.release>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 	</properties>
@@ -28,6 +29,14 @@
 				<groupId>io.quarkus.platform</groupId>
 				<artifactId>quarkus-bom</artifactId>
 				<version>${quarkus.platform.version}</version>
+				<scope>import</scope>
+				<type>pom</type>
+			</dependency>
+			<!-- Align all embedded Postgres binaries; Quarkus 4 Hibernate requires PostgreSQL 16+ -->
+			<dependency>
+				<groupId>io.zonky.test.postgres</groupId>
+				<artifactId>embedded-postgres-binaries-bom</artifactId>
+				<version>${embedded-postgres-binaries.version}</version>
 				<scope>import</scope>
 				<type>pom</type>
 			</dependency>
@@ -105,6 +114,11 @@
 		<dependency>
 			<groupId>io.quarkiverse.httpproblem</groupId>
 			<artifactId>quarkus-http-problem</artifactId>
+		</dependency>
+		<!-- Brotli4j is required for 'br' in quarkus.http.compressors (no longer transitive in Quarkus 4) -->
+		<dependency>
+			<groupId>com.aayushatharva.brotli4j</groupId>
+			<artifactId>brotli4j</artifactId>
 		</dependency>
 		<!-- Brotli4j Linux x86_64 is needed for Docker image build -->
 		<dependency>

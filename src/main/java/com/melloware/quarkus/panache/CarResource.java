@@ -10,8 +10,7 @@ import org.eclipse.microprofile.openapi.annotations.responses.APIResponse;
 import org.eclipse.microprofile.openapi.annotations.responses.APIResponses;
 import org.eclipse.microprofile.openapi.annotations.tags.Tag;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.melloware.quarkus.support.QueryRequest;
 import com.melloware.quarkus.support.QueryResponse;
 
@@ -148,7 +147,7 @@ public class CarResource {
 		@APIResponse(responseCode = "200", description = "Success"),
 		@APIResponse(responseCode = "400", description = "Invalid request format")
 	})
-	public QueryResponse<Car> list(@QueryParam("request") String lazyRequest) throws JsonProcessingException {
+	public QueryResponse<Car> list(@QueryParam("request") String lazyRequest) {
 		LOG.debugf("List Cars: %s", lazyRequest);
 		try {
 			// add a delay to simulate a slow response
