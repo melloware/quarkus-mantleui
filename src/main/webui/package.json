@@ -4,6 +4,7 @@
 	"description": "Quarkus monorepo demonstrating Quarkus REST server with Mantle UI client.",
 	"homepage": ".",
 	"private": false,
+	"type": "module",
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/melloware/quarkus-primereact.git"
@@ -16,7 +17,7 @@
 		"@tanstack/react-form": "1.33.6",
 		"@tanstack/react-query": "5.108.4",
 		"axios": "1.22.0",
-		"primelocale": "2.8.0",
+		"primelocale": "2.9.0",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
 		"react-router-dom": "7.18.7",
@@ -36,11 +37,11 @@
 		"cross-env": "10.1.0",
 		"eslint-config-prettier": "10.1.9",
 		"eslint-plugin-prettier": "5.5.7",
-		"orval": "8.51.0",
+		"orval": "8.53.0",
 		"prettier": "3.10.2",
 		"sass": "1.108.2",
 		"typescript": "7.0.2",
-		"vite": "8.4.1",
+		"vite": "8.4.2",
 		"wait-on": "^9.5.1"
 	},
 	"scripts": {

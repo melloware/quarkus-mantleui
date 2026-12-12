@@ -51,11 +51,11 @@ export type FilterConstraintOutput = zod.output<typeof FilterConstraint>;
 
 export const HttpProblem = zod
 	.looseObject({
-		type: zod.url().optional().describe('A optional URI reference that identifies the problem type'),
+		type: zod.coerce.string().optional().describe('A optional URI reference that identifies the problem type'),
 		title: zod.coerce.string().optional().describe('A optional, short, human-readable summary of the problem type'),
 		status: zod.coerce.number().int().optional().describe('The HTTP status code for this occurrence of the problem'),
 		detail: zod.coerce.string().optional().describe('A optional human-readable explanation specific to this occurrence of the problem'),
-		instance: zod.url().optional().describe('A URI reference that identifies the specific occurrence of the problem')
+		instance: zod.coerce.string().optional().describe('A URI reference that identifies the specific occurrence of the problem')
 	})
 	.describe('HTTP Problem Response according to RFC9457 and RFC7807');
 
@@ -75,11 +75,11 @@ export type ViolationOutput = zod.output<typeof Violation>;
 
 export const HttpValidationProblem = zod
 	.looseObject({
-		type: zod.url().optional().describe('A optional URI reference that identifies the problem type'),
+		type: zod.coerce.string().optional().describe('A optional URI reference that identifies the problem type'),
 		title: zod.coerce.string().optional().describe('A optional, short, human-readable summary of the problem type'),
 		status: zod.coerce.number().int().optional().describe('The HTTP status code for this occurrence of the problem'),
 		detail: zod.coerce.string().optional().describe('A optional human-readable explanation specific to this occurrence of the problem'),
-		instance: zod.url().optional().describe('A URI reference that identifies the specific occurrence of the problem'),
+		instance: zod.coerce.string().optional().describe('A URI reference that identifies the specific occurrence of the problem'),
 		violations: zod.array(Violation).optional().describe('List of validation constraint violations that occurred')
 	})
 	.describe('HTTP Validation Problem Response according to RFC9457 and RFC7807');

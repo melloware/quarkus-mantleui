@@ -331,7 +331,8 @@ export const useGetEntityCarsHook = () => {
 };
 
 export const getGetEntityCarsQueryKey = (params?: GetEntityCarsParams) => {
-	return [`/entity/cars`, ...(params ? [params] : [])] as const;
+	const queryKey = [`/entity/cars`, ...(params ? [params] : [])] as const;
+	return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<ReturnType<typeof useGetEntityCarsHook>>>, ErrorType<HttpProblem>>;
 };
 
 export const useGetEntityCarsQueryOptions = <TData = Awaited<ReturnType<ReturnType<typeof useGetEntityCarsHook>>>, TError = ErrorType<HttpProblem>>(
@@ -347,7 +348,7 @@ export const useGetEntityCarsQueryOptions = <TData = Awaited<ReturnType<ReturnTy
 	const queryFn: QueryFunction<Awaited<ReturnType<ReturnType<typeof useGetEntityCarsHook>>>> = ({ signal }) => getEntityCars(params, signal);
 
 	return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<Awaited<ReturnType<ReturnType<typeof useGetEntityCarsHook>>>, TError, TData> & {
-		queryKey: DataTag<QueryKey, TData, TError>;
+		queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useGetEntityCarsHook>>>, TError>;
 	};
 };
 
@@ -372,7 +373,7 @@ export function useGetEntityCars<TData = Awaited<ReturnType<ReturnType<typeof us
 			>;
 	},
 	queryClient?: QueryClient
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useGetEntityCarsHook>>>, TError> };
 /**
  * Returns a paginated list of cars with optional filtering and sorting
  * @summary List cars
@@ -391,7 +392,7 @@ export function useGetEntityCars<TData = Awaited<ReturnType<ReturnType<typeof us
 			>;
 	},
 	queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useGetEntityCarsHook>>>, TError> };
 /**
  * Returns a paginated list of cars with optional filtering and sorting
  * @summary List cars
@@ -400,7 +401,7 @@ export function useGetEntityCars<TData = Awaited<ReturnType<ReturnType<typeof us
 	params?: GetEntityCarsParams,
 	options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<ReturnType<typeof useGetEntityCarsHook>>>, TError, TData>> },
 	queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useGetEntityCarsHook>>>, TError> };
 /**
  * Returns a paginated list of cars with optional filtering and sorting
  * @summary List cars
@@ -409,10 +410,12 @@ export function useGetEntityCars<TData = Awaited<ReturnType<ReturnType<typeof us
 	params?: GetEntityCarsParams,
 	options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<ReturnType<typeof useGetEntityCarsHook>>>, TError, TData>> },
 	queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useGetEntityCarsHook>>>, TError> } {
 	const queryOptions = useGetEntityCarsQueryOptions(params, options);
 
-	const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+	const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+		queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useGetEntityCarsHook>>>, TError>;
+	};
 
 	return withQueryKey(query, queryOptions.queryKey);
 }
@@ -489,7 +492,8 @@ export const useGetEntityCarsManufacturersHook = () => {
 };
 
 export const getGetEntityCarsManufacturersQueryKey = () => {
-	return [`/entity/cars/manufacturers`] as const;
+	const queryKey = [`/entity/cars/manufacturers`] as const;
+	return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<ReturnType<typeof useGetEntityCarsManufacturersHook>>>, ErrorType<unknown>>;
 };
 
 export const useGetEntityCarsManufacturersQueryOptions = <
@@ -511,7 +515,7 @@ export const useGetEntityCarsManufacturersQueryOptions = <
 		Awaited<ReturnType<ReturnType<typeof useGetEntityCarsManufacturersHook>>>,
 		TError,
 		TData
-	> & { queryKey: DataTag<QueryKey, TData, TError> };
+	> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useGetEntityCarsManufacturersHook>>>, TError> };
 };
 
 export type GetEntityCarsManufacturersQueryResult = NonNullable<Awaited<ReturnType<ReturnType<typeof useGetEntityCarsManufacturersHook>>>>;
@@ -534,7 +538,7 @@ export function useGetEntityCarsManufacturers<TData = Awaited<ReturnType<ReturnT
 			>;
 	},
 	queryClient?: QueryClient
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useGetEntityCarsManufacturersHook>>>, TError> };
 /**
  * Returns a list of distinct car manufacturers
  * @summary Get all manufacturers
@@ -552,7 +556,7 @@ export function useGetEntityCarsManufacturers<TData = Awaited<ReturnType<ReturnT
 			>;
 	},
 	queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useGetEntityCarsManufacturersHook>>>, TError> };
 /**
  * Returns a list of distinct car manufacturers
  * @summary Get all manufacturers
@@ -560,7 +564,7 @@ export function useGetEntityCarsManufacturers<TData = Awaited<ReturnType<ReturnT
 export function useGetEntityCarsManufacturers<TData = Awaited<ReturnType<ReturnType<typeof useGetEntityCarsManufacturersHook>>>, TError = ErrorType<unknown>>(
 	options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<ReturnType<typeof useGetEntityCarsManufacturersHook>>>, TError, TData>> },
 	queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useGetEntityCarsManufacturersHook>>>, TError> };
 /**
  * Returns a list of distinct car manufacturers
  * @summary Get all manufacturers
@@ -568,10 +572,12 @@ export function useGetEntityCarsManufacturers<TData = Awaited<ReturnType<ReturnT
 export function useGetEntityCarsManufacturers<TData = Awaited<ReturnType<ReturnType<typeof useGetEntityCarsManufacturersHook>>>, TError = ErrorType<unknown>>(
 	options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<ReturnType<typeof useGetEntityCarsManufacturersHook>>>, TError, TData>> },
 	queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useGetEntityCarsManufacturersHook>>>, TError> } {
 	const queryOptions = useGetEntityCarsManufacturersQueryOptions(options);
 
-	const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+	const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+		queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useGetEntityCarsManufacturersHook>>>, TError>;
+	};
 
 	return withQueryKey(query, queryOptions.queryKey);
 }
@@ -648,7 +654,8 @@ export const useGetEntityCarsIdHook = () => {
 };
 
 export const getGetEntityCarsIdQueryKey = (id: number) => {
-	return [`/entity/cars/${id}`] as const;
+	const queryKey = [`/entity/cars/${id}`] as const;
+	return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<ReturnType<typeof useGetEntityCarsIdHook>>>, ErrorType<HttpProblem>>;
 };
 
 export const useGetEntityCarsIdQueryOptions = <TData = Awaited<ReturnType<ReturnType<typeof useGetEntityCarsIdHook>>>, TError = ErrorType<HttpProblem>>(
@@ -667,7 +674,7 @@ export const useGetEntityCarsIdQueryOptions = <TData = Awaited<ReturnType<Return
 		Awaited<ReturnType<ReturnType<typeof useGetEntityCarsIdHook>>>,
 		TError,
 		TData
-	> & { queryKey: DataTag<QueryKey, TData, TError> };
+	> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useGetEntityCarsIdHook>>>, TError> };
 };
 
 export type GetEntityCarsIdQueryResult = NonNullable<Awaited<ReturnType<ReturnType<typeof useGetEntityCarsIdHook>>>>;
@@ -691,7 +698,7 @@ export function useGetEntityCarsId<TData = Awaited<ReturnType<ReturnType<typeof 
 			>;
 	},
 	queryClient?: QueryClient
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useGetEntityCarsIdHook>>>, TError> };
 /**
  * Returns a car based on the provided ID
  * @summary Get a car by ID
@@ -710,7 +717,7 @@ export function useGetEntityCarsId<TData = Awaited<ReturnType<ReturnType<typeof 
 			>;
 	},
 	queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useGetEntityCarsIdHook>>>, TError> };
 /**
  * Returns a car based on the provided ID
  * @summary Get a car by ID
@@ -719,7 +726,7 @@ export function useGetEntityCarsId<TData = Awaited<ReturnType<ReturnType<typeof 
 	id: number,
 	options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<ReturnType<typeof useGetEntityCarsIdHook>>>, TError, TData>> },
 	queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useGetEntityCarsIdHook>>>, TError> };
 /**
  * Returns a car based on the provided ID
  * @summary Get a car by ID
@@ -728,10 +735,12 @@ export function useGetEntityCarsId<TData = Awaited<ReturnType<ReturnType<typeof 
 	id: number,
 	options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<ReturnType<typeof useGetEntityCarsIdHook>>>, TError, TData>> },
 	queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useGetEntityCarsIdHook>>>, TError> } {
 	const queryOptions = useGetEntityCarsIdQueryOptions(id, options);
 
-	const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+	const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+		queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useGetEntityCarsIdHook>>>, TError>;
+	};
 
 	return withQueryKey(query, queryOptions.queryKey);
 }
@@ -915,7 +924,8 @@ export const useLoggingManagerGetAllHook = () => {
 };
 
 export const getLoggingManagerGetAllQueryKey = (params?: LoggingManagerGetAllParams) => {
-	return [`/q/logging-manager`, ...(params ? [params] : [])] as const;
+	const queryKey = [`/q/logging-manager`, ...(params ? [params] : [])] as const;
+	return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<ReturnType<typeof useLoggingManagerGetAllHook>>>, ErrorType<void>>;
 };
 
 export const useLoggingManagerGetAllQueryOptions = <TData = Awaited<ReturnType<ReturnType<typeof useLoggingManagerGetAllHook>>>, TError = ErrorType<void>>(
@@ -931,7 +941,7 @@ export const useLoggingManagerGetAllQueryOptions = <TData = Awaited<ReturnType<R
 	const queryFn: QueryFunction<Awaited<ReturnType<ReturnType<typeof useLoggingManagerGetAllHook>>>> = ({ signal }) => loggingManagerGetAll(params, signal);
 
 	return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<Awaited<ReturnType<ReturnType<typeof useLoggingManagerGetAllHook>>>, TError, TData> & {
-		queryKey: DataTag<QueryKey, TData, TError>;
+		queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useLoggingManagerGetAllHook>>>, TError>;
 	};
 };
 
@@ -956,7 +966,7 @@ export function useLoggingManagerGetAll<TData = Awaited<ReturnType<ReturnType<ty
 			>;
 	},
 	queryClient?: QueryClient
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useLoggingManagerGetAllHook>>>, TError> };
 /**
  * Get information on all loggers or a specific logger.
  * @summary Information on Logger(s)
@@ -975,7 +985,7 @@ export function useLoggingManagerGetAll<TData = Awaited<ReturnType<ReturnType<ty
 			>;
 	},
 	queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useLoggingManagerGetAllHook>>>, TError> };
 /**
  * Get information on all loggers or a specific logger.
  * @summary Information on Logger(s)
@@ -984,7 +994,7 @@ export function useLoggingManagerGetAll<TData = Awaited<ReturnType<ReturnType<ty
 	params?: LoggingManagerGetAllParams,
 	options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<ReturnType<typeof useLoggingManagerGetAllHook>>>, TError, TData>> },
 	queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useLoggingManagerGetAllHook>>>, TError> };
 /**
  * Get information on all loggers or a specific logger.
  * @summary Information on Logger(s)
@@ -993,10 +1003,12 @@ export function useLoggingManagerGetAll<TData = Awaited<ReturnType<ReturnType<ty
 	params?: LoggingManagerGetAllParams,
 	options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<ReturnType<typeof useLoggingManagerGetAllHook>>>, TError, TData>> },
 	queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useLoggingManagerGetAllHook>>>, TError> } {
 	const queryOptions = useLoggingManagerGetAllQueryOptions(params, options);
 
-	const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+	const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+		queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useLoggingManagerGetAllHook>>>, TError>;
+	};
 
 	return withQueryKey(query, queryOptions.queryKey);
 }
@@ -1104,7 +1116,8 @@ export const useLoggingManagerLevelsHook = () => {
 };
 
 export const getLoggingManagerLevelsQueryKey = () => {
-	return [`/q/logging-manager/levels`] as const;
+	const queryKey = [`/q/logging-manager/levels`] as const;
+	return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<ReturnType<typeof useLoggingManagerLevelsHook>>>, ErrorType<unknown>>;
 };
 
 export const useLoggingManagerLevelsQueryOptions = <
@@ -1122,7 +1135,7 @@ export const useLoggingManagerLevelsQueryOptions = <
 	const queryFn: QueryFunction<Awaited<ReturnType<ReturnType<typeof useLoggingManagerLevelsHook>>>> = ({ signal }) => loggingManagerLevels(signal);
 
 	return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<Awaited<ReturnType<ReturnType<typeof useLoggingManagerLevelsHook>>>, TError, TData> & {
-		queryKey: DataTag<QueryKey, TData, TError>;
+		queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useLoggingManagerLevelsHook>>>, TError>;
 	};
 };
 
@@ -1146,7 +1159,7 @@ export function useLoggingManagerLevels<TData = Awaited<ReturnType<ReturnType<ty
 			>;
 	},
 	queryClient?: QueryClient
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useLoggingManagerLevelsHook>>>, TError> };
 /**
  * This returns all possible log levels
  * @summary Get all available levels
@@ -1164,7 +1177,7 @@ export function useLoggingManagerLevels<TData = Awaited<ReturnType<ReturnType<ty
 			>;
 	},
 	queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useLoggingManagerLevelsHook>>>, TError> };
 /**
  * This returns all possible log levels
  * @summary Get all available levels
@@ -1172,7 +1185,7 @@ export function useLoggingManagerLevels<TData = Awaited<ReturnType<ReturnType<ty
 export function useLoggingManagerLevels<TData = Awaited<ReturnType<ReturnType<typeof useLoggingManagerLevelsHook>>>, TError = ErrorType<unknown>>(
 	options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<ReturnType<typeof useLoggingManagerLevelsHook>>>, TError, TData>> },
 	queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useLoggingManagerLevelsHook>>>, TError> };
 /**
  * This returns all possible log levels
  * @summary Get all available levels
@@ -1180,10 +1193,12 @@ export function useLoggingManagerLevels<TData = Awaited<ReturnType<ReturnType<ty
 export function useLoggingManagerLevels<TData = Awaited<ReturnType<ReturnType<typeof useLoggingManagerLevelsHook>>>, TError = ErrorType<unknown>>(
 	options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<ReturnType<typeof useLoggingManagerLevelsHook>>>, TError, TData>> },
 	queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useLoggingManagerLevelsHook>>>, TError> } {
 	const queryOptions = useLoggingManagerLevelsQueryOptions(options);
 
-	const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+	const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+		queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useLoggingManagerLevelsHook>>>, TError>;
+	};
 
 	return withQueryKey(query, queryOptions.queryKey);
 }
@@ -1204,7 +1219,8 @@ export const useMicroprofileHealthRootHook = () => {
 };
 
 export const getMicroprofileHealthRootQueryKey = () => {
-	return [`/q/health`] as const;
+	const queryKey = [`/q/health`] as const;
+	return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthRootHook>>>, ErrorType<HealthResponse>>;
 };
 
 export const useMicroprofileHealthRootQueryOptions = <
@@ -1222,7 +1238,7 @@ export const useMicroprofileHealthRootQueryOptions = <
 	const queryFn: QueryFunction<Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthRootHook>>>> = ({ signal }) => microprofileHealthRoot(signal);
 
 	return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthRootHook>>>, TError, TData> & {
-		queryKey: DataTag<QueryKey, TData, TError>;
+		queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthRootHook>>>, TError>;
 	};
 };
 
@@ -1246,7 +1262,7 @@ export function useMicroprofileHealthRoot<TData = Awaited<ReturnType<ReturnType<
 			>;
 	},
 	queryClient?: QueryClient
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthRootHook>>>, TError> };
 /**
  * Check the health of the application
  * @summary An aggregated view of the Liveness, Readiness and Startup of this application
@@ -1264,7 +1280,7 @@ export function useMicroprofileHealthRoot<TData = Awaited<ReturnType<ReturnType<
 			>;
 	},
 	queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthRootHook>>>, TError> };
 /**
  * Check the health of the application
  * @summary An aggregated view of the Liveness, Readiness and Startup of this application
@@ -1272,7 +1288,7 @@ export function useMicroprofileHealthRoot<TData = Awaited<ReturnType<ReturnType<
 export function useMicroprofileHealthRoot<TData = Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthRootHook>>>, TError = ErrorType<HealthResponse>>(
 	options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthRootHook>>>, TError, TData>> },
 	queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthRootHook>>>, TError> };
 /**
  * Check the health of the application
  * @summary An aggregated view of the Liveness, Readiness and Startup of this application
@@ -1280,10 +1296,12 @@ export function useMicroprofileHealthRoot<TData = Awaited<ReturnType<ReturnType<
 export function useMicroprofileHealthRoot<TData = Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthRootHook>>>, TError = ErrorType<HealthResponse>>(
 	options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthRootHook>>>, TError, TData>> },
 	queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthRootHook>>>, TError> } {
 	const queryOptions = useMicroprofileHealthRootQueryOptions(options);
 
-	const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+	const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+		queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthRootHook>>>, TError>;
+	};
 
 	return withQueryKey(query, queryOptions.queryKey);
 }
@@ -1304,7 +1322,8 @@ export const useMicroprofileHealthLivenessHook = () => {
 };
 
 export const getMicroprofileHealthLivenessQueryKey = () => {
-	return [`/q/health/live`] as const;
+	const queryKey = [`/q/health/live`] as const;
+	return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthLivenessHook>>>, ErrorType<HealthResponse>>;
 };
 
 export const useMicroprofileHealthLivenessQueryOptions = <
@@ -1326,7 +1345,7 @@ export const useMicroprofileHealthLivenessQueryOptions = <
 		Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthLivenessHook>>>,
 		TError,
 		TData
-	> & { queryKey: DataTag<QueryKey, TData, TError> };
+	> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthLivenessHook>>>, TError> };
 };
 
 export type MicroprofileHealthLivenessQueryResult = NonNullable<Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthLivenessHook>>>>;
@@ -1352,7 +1371,7 @@ export function useMicroprofileHealthLiveness<
 			>;
 	},
 	queryClient?: QueryClient
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthLivenessHook>>>, TError> };
 /**
  * Check the liveness of the application
  * @summary The Liveness check of this application
@@ -1373,7 +1392,7 @@ export function useMicroprofileHealthLiveness<
 			>;
 	},
 	queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthLivenessHook>>>, TError> };
 /**
  * Check the liveness of the application
  * @summary The Liveness check of this application
@@ -1384,7 +1403,7 @@ export function useMicroprofileHealthLiveness<
 >(
 	options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthLivenessHook>>>, TError, TData>> },
 	queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthLivenessHook>>>, TError> };
 /**
  * Check the liveness of the application
  * @summary The Liveness check of this application
@@ -1395,10 +1414,12 @@ export function useMicroprofileHealthLiveness<
 >(
 	options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthLivenessHook>>>, TError, TData>> },
 	queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthLivenessHook>>>, TError> } {
 	const queryOptions = useMicroprofileHealthLivenessQueryOptions(options);
 
-	const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+	const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+		queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthLivenessHook>>>, TError>;
+	};
 
 	return withQueryKey(query, queryOptions.queryKey);
 }
@@ -1419,7 +1440,8 @@ export const useMicroprofileHealthReadinessHook = () => {
 };
 
 export const getMicroprofileHealthReadinessQueryKey = () => {
-	return [`/q/health/ready`] as const;
+	const queryKey = [`/q/health/ready`] as const;
+	return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthReadinessHook>>>, ErrorType<HealthResponse>>;
 };
 
 export const useMicroprofileHealthReadinessQueryOptions = <
@@ -1441,7 +1463,7 @@ export const useMicroprofileHealthReadinessQueryOptions = <
 		Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthReadinessHook>>>,
 		TError,
 		TData
-	> & { queryKey: DataTag<QueryKey, TData, TError> };
+	> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthReadinessHook>>>, TError> };
 };
 
 export type MicroprofileHealthReadinessQueryResult = NonNullable<Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthReadinessHook>>>>;
@@ -1467,7 +1489,7 @@ export function useMicroprofileHealthReadiness<
 			>;
 	},
 	queryClient?: QueryClient
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthReadinessHook>>>, TError> };
 /**
  * Check the readiness of the application
  * @summary The Readiness check of this application
@@ -1488,7 +1510,7 @@ export function useMicroprofileHealthReadiness<
 			>;
 	},
 	queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthReadinessHook>>>, TError> };
 /**
  * Check the readiness of the application
  * @summary The Readiness check of this application
@@ -1499,7 +1521,7 @@ export function useMicroprofileHealthReadiness<
 >(
 	options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthReadinessHook>>>, TError, TData>> },
 	queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthReadinessHook>>>, TError> };
 /**
  * Check the readiness of the application
  * @summary The Readiness check of this application
@@ -1510,10 +1532,12 @@ export function useMicroprofileHealthReadiness<
 >(
 	options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthReadinessHook>>>, TError, TData>> },
 	queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthReadinessHook>>>, TError> } {
 	const queryOptions = useMicroprofileHealthReadinessQueryOptions(options);
 
-	const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+	const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+		queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthReadinessHook>>>, TError>;
+	};
 
 	return withQueryKey(query, queryOptions.queryKey);
 }
@@ -1534,7 +1558,8 @@ export const useMicroprofileHealthStartupHook = () => {
 };
 
 export const getMicroprofileHealthStartupQueryKey = () => {
-	return [`/q/health/started`] as const;
+	const queryKey = [`/q/health/started`] as const;
+	return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthStartupHook>>>, ErrorType<HealthResponse>>;
 };
 
 export const useMicroprofileHealthStartupQueryOptions = <
@@ -1555,7 +1580,7 @@ export const useMicroprofileHealthStartupQueryOptions = <
 		Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthStartupHook>>>,
 		TError,
 		TData
-	> & { queryKey: DataTag<QueryKey, TData, TError> };
+	> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthStartupHook>>>, TError> };
 };
 
 export type MicroprofileHealthStartupQueryResult = NonNullable<Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthStartupHook>>>>;
@@ -1581,7 +1606,7 @@ export function useMicroprofileHealthStartup<
 			>;
 	},
 	queryClient?: QueryClient
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthStartupHook>>>, TError> };
 /**
  * Check the startup of the application
  * @summary The Startup check of this application
@@ -1602,7 +1627,7 @@ export function useMicroprofileHealthStartup<
 			>;
 	},
 	queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthStartupHook>>>, TError> };
 /**
  * Check the startup of the application
  * @summary The Startup check of this application
@@ -1613,7 +1638,7 @@ export function useMicroprofileHealthStartup<
 >(
 	options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthStartupHook>>>, TError, TData>> },
 	queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthStartupHook>>>, TError> };
 /**
  * Check the startup of the application
  * @summary The Startup check of this application
@@ -1624,10 +1649,12 @@ export function useMicroprofileHealthStartup<
 >(
 	options?: { query?: Partial<UseQueryOptions<Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthStartupHook>>>, TError, TData>> },
 	queryClient?: QueryClient
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthStartupHook>>>, TError> } {
 	const queryOptions = useMicroprofileHealthStartupQueryOptions(options);
 
-	const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+	const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+		queryKey: DataTag<QueryKey, Awaited<ReturnType<ReturnType<typeof useMicroprofileHealthStartupHook>>>, TError>;
+	};
 
 	return withQueryKey(query, queryOptions.queryKey);
 }

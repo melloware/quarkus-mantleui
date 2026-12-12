@@ -81,7 +81,7 @@
         "properties" : {
           "type" : {
             "type" : "string",
-            "format" : "uri",
+            "format" : "uri-reference",
             "description" : "A optional URI reference that identifies the problem type",
             "examples" : [ "https://example.com/errors/not-found" ]
           },
@@ -103,7 +103,7 @@
           },
           "instance" : {
             "type" : "string",
-            "format" : "uri",
+            "format" : "uri-reference",
             "description" : "A URI reference that identifies the specific occurrence of the problem",
             "examples" : [ "https://api.example.com/errors/123" ]
           }
@@ -116,7 +116,7 @@
         "properties" : {
           "type" : {
             "type" : "string",
-            "format" : "uri",
+            "format" : "uri-reference",
             "description" : "A optional URI reference that identifies the problem type",
             "examples" : [ "https://example.com/errors/not-found" ]
           },
@@ -138,7 +138,7 @@
           },
           "instance" : {
             "type" : "string",
-            "format" : "uri",
+            "format" : "uri-reference",
             "description" : "A URI reference that identifies the specific occurrence of the problem",
             "examples" : [ "https://api.example.com/errors/123" ]
           },

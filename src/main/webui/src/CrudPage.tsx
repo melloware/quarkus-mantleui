@@ -16,7 +16,7 @@ import { Toolbar } from '@mantle-ui/react/toolbar';
 import { Tooltip } from '@mantle-ui/react/tooltip';
 import { classNames } from '@mantle-ui/react/utils';
 import React, { useEffect, useRef, useState } from 'react';
-import useWebSocket from 'react-use-websocket';
+import { useWebSocket } from 'react-use-websocket/dist/lib/use-websocket';
 import { z } from 'zod';
 import { ErrorType } from './service/AxiosMutator';
 import {
@@ -33,6 +33,8 @@ import {
 import { PostEntityCarsBody } from './service/CarService.zod';
 
 type CarInput = z.infer<typeof PostEntityCarsBody>;
+// coerced zod schemas have an 'unknown' input type; TanStack Form needs input === form values
+const CarFormSchema = PostEntityCarsBody as unknown as z.ZodType<CarInput, CarInput>;
 
 /**
  * CRUD page demonstrating multiple TanStack Query and PrimeReact concepts such as lazy querying datable,
@@ -55,7 +57,7 @@ const CrudPage = () => {
 	const form = useForm({
 		defaultValues: defaultValues,
 		validators: {
-			onChange: PostEntityCarsBody
+			onChange: CarFormSchema
 		},
 		onSubmit: async ({ value }) => {
 			onSubmit(value as Car);

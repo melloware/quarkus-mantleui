@@ -9,9 +9,9 @@
 	<description>Quarkus monorepo demonstrating Panache REST server with Mantle UI client</description>
 	<url>https://github.com/melloware/quarkus-monorepo</url>
 	<properties>
-		<quarkus.platform.version>4.0.1</quarkus.platform.version>
+		<quarkus.platform.version>4.0.2</quarkus.platform.version>
 		<quarkus.logmanager.version>4.0.0</quarkus.logmanager.version>
-		<quarkus.ngrok.version>4.0.0</quarkus.ngrok.version>
+		<quarkus.ngrok.version>4.0.1</quarkus.ngrok.version>
 		<quarkus.postgresql.version>1.0.1</quarkus.postgresql.version>
 		<quarkus.quinoa.version>4.0.1</quarkus.quinoa.version>
 		<lombok.version>1.18.48</lombok.version>
