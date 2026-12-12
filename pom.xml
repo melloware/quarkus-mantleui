@@ -157,6 +157,10 @@
 				<artifactId>quarkus-maven-plugin</artifactId>
 				<version>${quarkus.platform.version}</version>
 				<extensions>true</extensions>
+				<configuration>
+					<!-- Brotli4j loads a native library; allow it without the JDK restricted-method warning -->
+					<jvmArgs>--enable-native-access=ALL-UNNAMED</jvmArgs>
+				</configuration>
 			</plugin>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>

@@ -1,5 +1,6 @@
+@use "sass:meta";
+
 @layer primereact {
-    @import "./_variables";
-    @import "./sass/_layout";
+    @include meta.load-css("./sass/layout");
 }
-@import "./_overrides";
+@include meta.load-css("./overrides");
