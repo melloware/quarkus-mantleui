@@ -29,7 +29,7 @@ npm run codegen   # waits for openapi.yaml, runs orval, then prettier
 npm run format    # prettier on src/**/*.ts(x)
 ```
 
-Quinoa installs its own Node (24.10.0) into `.quinoa/`, so a global Node is not required.
+Quinoa installs its own Node (24.24.0) into `.quinoa/`, so a global Node is not required.
 
 ## Architecture
 
